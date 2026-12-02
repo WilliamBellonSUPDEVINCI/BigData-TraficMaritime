@@ -1,0 +1,10 @@
+modele,MAE_min,RMSE_min,R2,n_test
+baseline_physique,65.8998,98.6896,-0.1235,1162
+ridge,56.8521,79.0003,0.2801,1162
+random_forest,53.0681,81.1382,0.2406,1162
+hist_gradient_boosting,57.4613,83.9734,0.1866,1162
+eta_declaree_navire,298.1459,832.2329,-77.115,799
+baseline_physique (points avec ETA déclarée),48.0255,71.6273,0.4214,799
+ridge (points avec ETA déclarée),47.4315,63.7735,0.5413,799
+random_forest (points avec ETA déclarée),41.7001,61.4849,0.5736,799
+hist_gradient_boosting (points avec ETA déclarée),44.7143,62.4346,0.5604,799

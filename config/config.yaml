@@ -1,0 +1,197 @@
+# =============================================================================
+#  Configuration centralisée du projet « Trafic maritime AIS »
+#  Aucune valeur métier n'est codée en dur dans src/ : tout est lu ici.
+#  Les secrets (clé AISStream, ID projet GCP...) sont dans .env / Secrets Colab.
+# =============================================================================
+
+project:
+  name: BigData-TraficMaritime
+  repo_url: https://github.com/WilliamBellonSUPDEVINCI/BigData-TraficMaritime.git
+  random_seed: 42
+  timezone: UTC
+
+# --------------------------------------------------------------------------- #
+# Google Cloud / BigQuery
+# --------------------------------------------------------------------------- #
+gcp:
+  project_id: ${GCP_PROJECT_ID}        # surchargé par la variable d'environnement
+  location: ${BQ_LOCATION:EU}          # les détroits danois → région EU
+
+bigquery:
+  # auto    : détection (BigQuery joignable ? Sandbox ou facturation ?)
+  # sandbox : load jobs + CREATE OR REPLACE ... QUALIFY (ni DML, ni streaming)
+  # billing : staging + MERGE sur la clé métier
+  # local   : fallback, entrepôt parquet local (data/warehouse/)
+  mode: ${BQ_MODE:auto}
+  datasets:
+    raw: ais_raw
+    clean: ais_clean
+    ml: ais_ml
+  maximum_bytes_billed: 2000000000     # 2 Go max facturés par requête (garde-fou)
+  sandbox_table_expiration_days: 60
+  # Copie parquet des tables clés sur Google Drive (mode Sandbox)
+  drive_backup_dir: /content/drive/MyDrive/BigData-TraficMaritime/backup
+  tables_to_backup:
+    - [clean, positions]
+    - [clean, escales]
+    - [clean, trajectoires]
+    - [ml, features_eta]
+    - [ml, predictions_eta]
+  local_warehouse_dir: data/warehouse
+
+# --------------------------------------------------------------------------- #
+# Zone d'étude
+# --------------------------------------------------------------------------- #
+zone:
+  active: danish_straits               # danish_straits | la_long_beach
+  presets:
+    danish_straits:
+      label: "Détroits danois et entrée de la Baltique"
+      batch_source: dma
+      # bounding boxes [[lat_min, lon_min], [lat_max, lon_max]]
+      bounding_boxes:
+        - [[54.0, 9.5], [58.0, 19.0]]
+      target_ports: [DKCPH, DKAAR, SEGOT, PLGDN, SEMMA, DKHEL, SEHEL, DEKEL]
+    la_long_beach:
+      label: "Ports de Los Angeles / Long Beach"
+      batch_source: noaa
+      bounding_boxes:
+        - [[33.2, -119.0], [34.2, -117.6]]
+      target_ports: [USLAX, USLGB]
+  # résolution de la grille de densité / météo (degrés)
+  grid_resolution_deg: 0.05
+  weather_grid_resolution_deg: 0.5
+
+# --------------------------------------------------------------------------- #
+# Speed layer : AISStream.io
+# --------------------------------------------------------------------------- #
+aisstream:
+  url: wss://stream.aisstream.io/v0/stream
+  message_types: [PositionReport, ShipStaticData]
+  subscribe_timeout_s: 3               # l'abonnement doit partir < 3 s
+  capture_minutes: 30                  # durée bornée (sessions Colab limitées)
+  flush_interval_s: 60                 # vidage du tampon mémoire → parquet → load job
+  max_reconnect_attempts: 8
+  backoff_initial_s: 1
+  backoff_max_s: 60
+  connectivity_timeout_s: 30
+  staging_dir: data/raw/aisstream
+
+# --------------------------------------------------------------------------- #
+# Batch layer : DMA (Danemark) ou NOAA MarineCadastre (USA)
+# --------------------------------------------------------------------------- #
+batch:
+  start_date: "2025-02-10"             # dernières données DMA publiées : fin février 2025
+  n_days: 7                            # 7 à 30 jours
+  chunksize: 1000000                   # lignes lues par morceau (RAM Colab)
+  resample_seconds: 60                 # 1 position / minute / navire
+  ship_categories: [cargo, tanker, passenger]      # + fishing, pleasure en option
+  keep_unknown_type: false
+  download_dir: data/raw/batch
+  keep_zip_after_processing: false
+  timeout_s: 120
+  sources:
+    dma:
+      base_url: http://aisdata.ais.dk
+      # gabarits essayés dans l'ordre ({y}=année, {d}=AAAA-MM-JJ)
+      url_templates:
+        - "{base}/{y}/aisdk-{d}.zip"
+        - "{base}/aisdk-{d}.zip"
+      connectivity_url: http://aisdata.ais.dk/
+      terms_url: https://www.dma.dk/safety-at-sea/navigational-information/ais-data
+    noaa:
+      base_url: https://coast.noaa.gov/htdata/CMSP/AISDataHandler
+      url_templates:
+        - "{base}/{y}/AIS_{d_us}.zip"
+      connectivity_url: https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2024/index.html
+      terms_url: https://hub.marinecadastre.gov/pages/vesseltraffic
+
+# --------------------------------------------------------------------------- #
+# Enrichissements
+# --------------------------------------------------------------------------- #
+open_meteo:
+  marine_url: https://marine-api.open-meteo.com/v1/marine
+  wind_url: https://archive-api.open-meteo.com/v1/archive
+  marine_variables: [wave_height, swell_wave_height, wave_period]
+  wind_variables: [wind_speed_10m, wind_direction_10m]
+  wind_speed_unit: kn
+  max_points_per_request: 50
+  timeout_s: 60
+
+ports:
+  # Référentiel World Port Index (NGA, publication 150). Repli : CSV versionné.
+  wpi_url: https://msi.nga.mil/api/publications/download?type=view&key=16920959/SFH00000/UpdatedPub150.csv
+  local_reference: data/reference/ports.csv
+  merge_wpi: true                      # ajoute les ports WPI absents du CSV local
+  wpi_min_sizes: [L, M]                # tailles WPI retenues (L, M, S, V)
+  default_port_radius_km: 4.0          # rayon « dans le port » si non précisé
+  anchorage_radius_km: 25.0            # rayon de recherche des mouillages
+  approach_radius_km: 100.0            # zone d'approche pour la prédiction ETA
+
+# --------------------------------------------------------------------------- #
+# Seuils de nettoyage et de traitement
+# --------------------------------------------------------------------------- #
+cleaning:
+  max_implied_speed_kn: 50             # sauts aberrants
+  max_sog_kn: 60                       # vitesses déclarées irréalistes
+  invalid_lat: 91
+  invalid_lon: 181
+  invalid_sog: 102.3
+  invalid_cog: 360
+  invalid_heading: 511
+  test_mmsi: [0, 111111111, 123456789, 999999999, 987654321]
+
+trajectories:
+  gap_new_segment_min: 30              # nouvelle trajectoire si silence > 30 min
+  dark_period_min_h: 2                 # silence AIS > 2 h en mer
+
+stops:
+  speed_threshold_kn: 0.5
+  min_duration_min: 20
+  max_gap_inside_stop_min: 60          # un silence plus long coupe l'arrêt
+  merge_gap_min: 120                   # arrêts à quai successifs (même port) fusionnés
+  wait_link_max_h: 48                  # mouillage rattaché à l'escale suivante si < 48 h
+
+eta_check:                             # comparaison ETA déclarée / arrivée réelle
+  lookback_h: 72                       # ETA déclarée au plus 72 h avant l'arrivée
+  min_lead_h: 1                        # ... et au moins 1 h avant
+  max_abs_gap_h: 168                   # écarts > 7 jours = ETA non renseignée / fausse
+
+# --------------------------------------------------------------------------- #
+# Machine learning
+# --------------------------------------------------------------------------- #
+ml:
+  eta:
+    sample_every_min: 5                # 1 point d'approche / 5 min / trajet
+    max_hours_before_arrival: 6        # horizon de prédiction (approche du port)
+    min_minutes_before_arrival: 1
+    test_size: 0.25                    # dernière portion temporelle = test
+    n_splits_group_cv: 4
+    random_forest: {n_estimators: 300, max_depth: 18, min_samples_leaf: 3, n_jobs: -1}
+    hist_gb: {max_iter: 400, learning_rate: 0.06, max_leaf_nodes: 31}
+    ridge_alpha: 1.0
+  clustering_zones:
+    algorithm: hdbscan                 # hdbscan | dbscan
+    dedup_cell_m: 100                  # 1 point / navire / cellule de 100 m
+    dbscan_eps_km: 1.0
+    min_samples: 4
+    min_cluster_size: 8
+    max_points: 15000                  # garde-fou (HDBSCAN quasi quadratique)
+  clustering_vessels:
+    k_range: [2, 9]
+    k_forced: null                     # null → choix automatique (silhouette)
+  anomalies:
+    contamination: 0.03
+    n_estimators: 300
+
+# --------------------------------------------------------------------------- #
+# Chemins de sortie
+# --------------------------------------------------------------------------- #
+paths:
+  sample_dir: data/sample
+  figures_dir: outputs/figures
+  models_dir: outputs/models
+  tables_dir: outputs/tables
+  logs_dir: outputs/logs
+  sql_dir: sql
+  cache_dir: data/cache

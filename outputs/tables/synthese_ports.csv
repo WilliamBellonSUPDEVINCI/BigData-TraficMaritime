@@ -1,0 +1,30 @@
+port,cible,escales,navires,duree_moy_h,attente_moy_h,pct_avec_attente,types_navires
+Göteborg,True,48,41,5.4,1.0,14.6,"Passagers 19, Cargo 18, Tanker 11"
+Rostock,False,35,25,5.1,0.2,2.9,"Cargo 17, Passagers 15, Tanker 3"
+Trelleborg,False,15,11,3.3,0.0,0.0,"Passagers 14, Cargo 1"
+Helsingborg,True,14,9,7.7,0.0,0.0,"Passagers 11, Cargo 3"
+Frederikshavn,False,13,10,10.0,0.0,0.0,"Passagers 6, Cargo 5, Tanker 2"
+Landskrona,False,12,8,11.0,0.4,8.3,"Passagers 8, Cargo 4"
+Skagen,False,12,11,15.0,2.6,33.3,"Tanker 6, Cargo 4, Passagers 2"
+Hirtshals,False,12,9,12.4,0.0,0.0,"Passagers 6, Cargo 3, Tanker 3"
+Søby,False,11,3,4.6,0.0,0.0,"Passagers 10, Tanker 1"
+Aarhus,True,11,8,10.6,0.0,0.0,"Cargo 4, Tanker 4, Passagers 3"
+Kiel,True,10,10,0.8,2.2,10.0,"Cargo 5, Tanker 4, Passagers 1"
+Kalundborg,False,9,7,11.2,0.0,0.0,"Cargo 5, Passagers 2, Tanker 2"
+København,True,9,8,12.9,0.0,0.0,"Passagers 6, Cargo 2, Tanker 1"
+Grenaa,False,8,6,11.6,0.0,0.0,"Passagers 5, Cargo 2, Tanker 1"
+Faaborg,False,8,5,9.7,0.1,12.5,"Passagers 7, Cargo 1"
+Halmstad,False,8,5,5.1,0.0,0.0,"Cargo 4, Passagers 2, Tanker 2"
+Fredericia,False,7,7,11.2,0.0,0.0,"Tanker 4, Cargo 3"
+Svendborg,False,6,5,16.2,0.0,0.0,"Passagers 4, Cargo 2"
+Aalborg,False,5,5,14.2,0.0,0.0,Cargo 5
+Rønne,False,4,4,20.7,0.0,0.0,"Passagers 2, Cargo 1, Tanker 1"
+Varberg,False,4,4,19.2,0.0,0.0,"Cargo 3, Passagers 1"
+Ystad,False,4,4,5.0,0.0,0.0,Passagers 4
+Korsør,False,4,4,24.0,0.0,0.0,"Cargo 3, Passagers 1"
+Malmö,True,3,3,3.4,0.0,0.0,Passagers 3
+Helsingør,True,2,2,4.3,0.0,0.0,Passagers 2
+Karlskrona,False,2,2,3.3,0.0,0.0,"Cargo 1, Passagers 1"
+Puttgarden,False,2,2,14.2,0.0,0.0,Passagers 2
+Sønderborg,False,2,2,24.0,0.0,0.0,Cargo 2
+Nyborg,False,1,1,8.3,0.0,0.0,Tanker 1

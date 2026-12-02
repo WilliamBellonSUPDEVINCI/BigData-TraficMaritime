@@ -1,0 +1,17 @@
+{
+  "source_file": "aisdk-2025-02-20.zip",
+  "rows_read": 15514267,
+  "rows_in_zone_class_ab": 11183861,
+  "hist_rows_resampled_filtered": 512504,
+  "hist_vessels": 727,
+  "live_vessels": 506,
+  "categories": {
+    "cargo": 396,
+    "passenger": 184,
+    "tanker": 152
+  },
+  "live_start_utc": "2025-02-20 23:00:00+00:00",
+  "live_messages_positions_raw": 247227,
+  "live_messages_positions_kept_1_per_20s": 58522,
+  "live_messages_static": 501
+}

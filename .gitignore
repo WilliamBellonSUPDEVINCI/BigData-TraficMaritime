@@ -1,0 +1,37 @@
+# --- Secrets : ne JAMAIS committer ---
+.env
+*.env
+!.env.example
+*service-account*.json
+*credentials*.json
+*-key.json
+gcp-key*.json
+client_secret*.json
+
+# --- Données volumineuses / régénérables ---
+data/raw/
+data/cache/
+data/warehouse/
+*.zip
+*.csv.gz
+aisdk-*.csv
+AIS_*.csv
+
+# --- Sorties lourdes régénérables ---
+outputs/models/*.joblib
+outputs/logs/
+
+# --- Python / Jupyter ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+cluster,vitesse_moy_kn,vitesse_std_kn,part_arret,escales_jour,n_ports,distance_km_jour,length,attente_moy_h,duree_escale_moy_h,n_navires,type_dominant,profil
+0,11.448,2.772,0.306,1.549,1.115,212.996,125.508,0.141,5.499,122,passenger,Ferries / navettes régulières
+1,10.641,1.335,0.068,0.0,0.0,233.125,139.673,0.0,0.0,388,cargo,Navires en transit / long cours
+2,1.072,0.387,0.958,1.091,1.0,6.891,74.424,0.012,22.187,66,cargo,Navires à quai (longues escales)
+3,1.977,0.671,0.885,0.053,0.053,18.572,74.129,0.0,0.168,132,passenger,Navires stationnaires hors escale
+4,7.91,4.26,0.563,1.0,1.0,62.105,63.667,12.553,2.603,6,tanker,Navires en attente prolongée (mouillage)

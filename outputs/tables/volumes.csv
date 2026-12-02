@@ -1,0 +1,17 @@
+table,lignes
+ais_raw.positions_hist,512504
+ais_raw.positions_live,58522
+ais_raw.ship_static,501
+ais_raw.ports,34
+ais_raw.weather_hourly,3648
+ais_clean._positions_flagged,571026
+ais_clean.positions,534888
+ais_clean.navires,727
+ais_clean.navires_declarations,1194
+ais_clean.trajectoires,1404
+ais_clean.silences_ais,86
+ais_clean.arrets,1024
+ais_clean.escales,281
+ais_ml.features_eta,4769
+ais_ml.features_navires,732
+ais_ml.features_arrets,186050

@@ -1,0 +1,37 @@
+port_id,port_name,country,lat,lon,harbor_size,radius_km,source
+DKCPH,København (Copenhague),DK,55.7050,12.6050,L,4.0,reference_csv
+DKAAR,Aarhus,DK,56.1500,10.2350,L,3.5,reference_csv
+SEGOT,Göteborg,SE,57.6950,11.8600,L,6.0,reference_csv
+PLGDN,Gdańsk,PL,54.3950,18.6750,L,6.0,reference_csv
+SEMMA,Malmö,SE,55.6200,12.9850,L,3.0,reference_csv
+DKHEL,Helsingør,DK,56.0370,12.6150,M,1.2,reference_csv
+SEHEL,Helsingborg,SE,56.0420,12.6920,M,1.5,reference_csv
+DEKEL,Kiel,DE,54.3400,10.1500,L,4.5,reference_csv
+DERSK,Rostock,DE,54.1550,12.1100,L,4.0,reference_csv
+PLGDY,Gdynia,PL,54.5300,18.5550,L,3.5,reference_csv
+DKFRC,Fredericia,DK,55.5600,9.7500,M,3.0,reference_csv
+DKFDH,Frederikshavn,DK,57.4380,10.5450,M,2.0,reference_csv
+DKAAL,Aalborg,DK,57.0550,9.9400,M,3.0,reference_csv
+SETRG,Trelleborg,SE,55.3680,13.1500,M,2.0,reference_csv
+SEYST,Ystad,SE,55.4270,13.8250,M,1.5,reference_csv
+DKRNN,Rønne,DK,55.1000,14.6900,M,1.5,reference_csv
+DKRDB,Rødby,DK,54.6550,11.3500,S,1.2,reference_csv
+DEPUT,Puttgarden,DE,54.5030,11.2270,S,1.2,reference_csv
+DKKAL,Kalundborg,DK,55.6750,11.0900,M,2.5,reference_csv
+DKGRE,Grenaa,DK,56.4120,10.9250,S,1.5,reference_csv
+SEHAD,Halmstad,SE,56.6650,12.8500,M,2.0,reference_csv
+SEVAG,Varberg,SE,57.1050,12.2400,S,1.5,reference_csv
+SEKAA,Karlskrona,SE,56.1600,15.5900,M,2.0,reference_csv
+DKODD,Odden,DK,55.9720,11.3700,S,1.0,reference_csv
+DKEBJ,Ebeltoft,DK,56.1950,10.6750,S,1.0,reference_csv
+DKSKA,Skagen,DK,57.7195,10.5930,M,1.2,reference_csv
+DKHIR,Hirtshals,DK,57.5940,9.9650,M,1.5,reference_csv
+DKSVE,Svendborg,DK,55.0590,10.6150,S,1.5,reference_csv
+DKSGD,Sønderborg,DK,54.9080,9.7850,S,1.2,reference_csv
+DKFAA,Faaborg,DK,55.0950,10.2400,S,1.0,reference_csv
+DKSOB,Søby (Ærø),DK,54.9420,10.2590,S,1.0,reference_csv
+SELAN,Landskrona,SE,55.8660,12.8300,M,1.5,reference_csv
+DKKRR,Korsør,DK,55.3300,11.1350,M,1.5,reference_csv
+DKNBG,Nyborg,DK,55.3100,10.7950,M,1.5,reference_csv
+USLAX,Los Angeles,US,33.7400,-118.2650,L,3.0,reference_csv
+USLGB,Long Beach,US,33.7550,-118.2100,L,3.0,reference_csv

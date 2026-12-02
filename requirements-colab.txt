@@ -1,0 +1,8 @@
+# Paquets absents (ou trop anciens) dans l'image Google Colab.
+# pandas, numpy, scikit-learn, matplotlib, plotly, google-cloud-bigquery,
+# pandas-gbq et db-dtypes sont déjà fournis par Colab.
+websockets==13.1
+python-dotenv==1.0.1
+tenacity==9.0.0
+PyYAML==6.0.2
+sqlglot==25.29.0
